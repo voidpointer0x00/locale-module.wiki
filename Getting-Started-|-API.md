@@ -7,7 +7,7 @@ The `LocalizedMessage` is a `Message` that have been fetched from `Locale`. It g
 
 The `Locale` interface provides an API to fetch `LocalizedMessage` objects from your configuration. The configuration location differs by the implementation you use. Currently there're a few options: [ConfigurationSection][ConfigurationSectionUrl] that's inside any of your existing configurations *(i.e. [Plugin#getConfig()][PluginGetConfigUrl])*, a single `locale.yml` file or multiple translations across `locale-{language}.yml` files. All those implementations barely require any setup and are pretty much ready to use as soon as you create an instance.
 
-## Message
+## Message interface
 The common use of `Message` will be an enum with you messages. **Important note**: it is not neccessary to use `Message` objects, but it's a much easier way of managing you locale and you'll see why.
 ```java
 public enum CommonMessage implements Message {
@@ -42,10 +42,18 @@ messages:
   plugin-disabled: '&ePlugin &6{plugin}&e has been disabled.'
   player-kicked: '&ePlayer &6{player}&e has been kicked from the server.'
 ```
-So let's say you want to add a `kick-message` for your plugin. To do so all you need to do is just add another `enum`.
+So let's say you want to add a `kick-message` for your plugin. To do so all you have to do is just add another line to your `enum`.
 ```java
 KICK_MESSAGE("&cYou have been kicked for &6{reason}&c."),
 ```
+
+## LocalizedMessage interface
+This is a quite powerful tool for managing your messages. You can get a LocalizedMessage object by using the [#localize()][LocalizeUrl] method. And let's assume that this is one of your commands, so you can notify a command sender about the result.
+```java
+Locale locale = ...;
+locale.localize(CommonMessage.PLAYER_KICKED).set("player", playerName).send(sender);
+```
+Basically that all you'll need regarding `LocalizedMessage`. Very straightforward interface.
 
 ## Locale interface
 ### API overview
@@ -67,7 +75,7 @@ The module comes with a few [Locale][LocaleUrl] implementations: [LocaleConfigur
 [TextComponentUrl]: https://ci.md-5.net/job/BungeeCord/ws/chat/target/apidocs/net/md_5/bungee/api/chat/TextComponent.html
 [ConfigurationSectionUrl]: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/configuration/ConfigurationSection.html
 [PluginGetConfigUrl]: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/plugin/Plugin.html#getConfig()
-[]: 
+[LocalizeUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/Locale.java#L23
 []: 
 []: 
 
