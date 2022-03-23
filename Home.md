@@ -57,7 +57,7 @@ After building the project you'll see two files `original-${project.name}.jar` a
 
 If you get lost a bit with the Shade plugin, you can go and take a look at other plugins configuration, for example here's [ProtocolLib][ProtocolPomUrl] and my [VoidWhitelist][WhitelistPomUrl] *(my project uses the locale module, so you can check out the usage there)*.
 
-Next Page: [First look at API »][APIWikiUrl]
+## Next Page: [First look at API »][APIWikiUrl]
 
 [ShadePluginUrl]: https://maven.apache.org/plugins/maven-shade-plugin/
 [ProtocolPomUrl]: https://github.com/dmulloy2/ProtocolLib/blob/d361526371262fe28155948d0ec7eae70a852470/pom.xml#L40
