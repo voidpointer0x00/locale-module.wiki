@@ -7,6 +7,46 @@ The `LocalizedMessage` is a `Message` that have been fetched from `Locale`. It g
 
 The `Locale` interface provides an API to fetch `LocalizedMessage` objects from your configuration. The configuration location differs by the implementation you use. Currently there're a few options: [ConfigurationSection][ConfigurationSectionUrl] that's inside any of your existing configurations *(i.e. [Plugin#getConfig()][PluginGetConfigUrl])*, a single `locale.yml` file or multiple translations across `locale-{language}.yml` files. All those implementations barely require any setup and are pretty much ready to use as soon as you create an instance.
 
+## Message
+The common use of `Message` will be an enum with you messages. **Important note**: it is not neccessary to use `Message` objects, but it's a much easier way of managing you locale and you'll see why.
+```java
+public enum CommonMessage implements Message {
+    PLUGIN_ENABLED("&ePlugin &6{plugin}&e just enabled."),
+    PLUGIN_DISABLED("&ePlugin &6{plugin}&e has been disabled."),
+    PLAYER_KICKED("&ePlayer &6{player}&e has been kicked from the server."),
+    ;
+
+    private final String defaultMessage;
+
+    CommonMessage(final String defaultMessage) {
+        this.defaultMessage = defaultMessage;
+    }
+
+    @Override public String getPath() {
+        // changes "PLUGIN_ENABLED" to "plugin-enabled"
+        // so that it is easier to read for an end-user 
+        return toString().toLowerCase().replace('_', '-');
+    }
+
+    @Override public String getDefaultMessage() {
+        return defaultMessage;
+    }
+}
+```
+So once you've written this code you can add as many other messages as you want. This one in particular represents the following yaml configuration:
+```yaml
+# the "messages:" part is very important: by default all implementations
+#   will search for "messages:" section and fetch messages from there.
+messages:
+  plugin-enabled: '&ePlugin &6{plugin}&e just enabled.'
+  plugin-disabled: '&ePlugin &6{plugin}&e has been disabled.'
+  player-kicked: '&ePlayer &6{player}&e has been kicked from the server.'
+```
+So let's say you want to add a `kick-message` for your plugin. To do so all you need to do is just add another `enum`.
+```java
+KICK_MESSAGE("&cYou have been kicked for &6{reason}&c."),
+```
+
 ## Locale interface
 ### API overview
 
