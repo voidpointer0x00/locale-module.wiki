@@ -1,0 +1,135 @@
+# Preface
+The code can be found [here][ExampleGitHubUrl].
+
+In this guide I'll write a plugin that sends a random quote from [quotable.io][QuotableIoUrl] using locale-module for sending messages. Besides the local-module, I'm also going to use [Lombok].
+
+# Getting Started
+
+### Setting up Locale
+
+After [setting up][DependencySetupUrl] the dependency, I would start from adding a `Locale` instance to the plugin.
+
+```java
+public final class RandomQuotePlugin extends JavaPlugin {
+    private LocaleFileConfiguration locale;
+
+    @Override public void onLoad() {
+        locale = new LocaleFileConfiguration(this);
+        locale.addDefaults(Message.values());
+        locale.save();
+    }
+}
+```
+
+Then I will create a class with all the messages I need. <em>(Though, I won't add all the messages yet as I can't predict the full list :smile:)</em>
+
+```java
+// Lombok constructor generator. You can write a constructor yourself, but I prefer lombok.
+@RequiredArgsConstructor
+public enum Message implements voidpointer.spigot.framework.localemodule.Message {
+    PLUGIN_ENABLED("&ePlugin &b{plugin}&e successfully enabled!"),
+    PLUGIN_DISABLED("&ePlugin &b{plugin}&e has been disabled."),   
+    ;
+
+    // This is also a Lombok annotation. Obviously you can write the getter yourself.
+    @Getter private final String defaultMessage;
+
+    @Override public String getPath() {
+        return toString().toLowerCase().replace('_', '-');
+    }
+}
+```
+
+### First locale use
+
+Let's just notify server that the plugin has been successfully enabled and disabled.
+
+```java
+    @Override public void onEnable() {
+        locale.localize(Message.PLUGIN_ENABLED).set("plugin", getName())
+                .send(Bukkit.getConsoleSender());
+    }
+
+    @Override public void onDisable() {
+        locale.localize(Message.PLUGIN_DISABLED).set("plugin", getName())
+                .send(Bukkit.getConsoleSender());
+    }
+```
+
+### Command implementation
+
+For the command I will use two of these interfaces, so I can actually fetch a random quote and use it. Don't mind the implementation, it is not the topic :)
+
+```java
+public interface QuoteFetcher {
+    Quote fetchRandom();
+}
+
+public interface Quote {
+    String getAuthor();
+
+    String getContent();
+}
+```
+
+Create the command executor and add a Locale and QuoteFetcher in there.
+
+```java
+@RequiredArgsConstructor
+public final class RandomQuoteCommandExecutor implements CommandExecutor {
+    @NonNull private final Locale locale;
+    @NonNull private final QuoteFetcher quoteFetcher;
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        // TODO ...
+        return true;
+    }
+}
+```
+
+And when it comes to the implementation I realise that there will be two cases:
+1. A player issued the command;
+2. It was something else that have issued the command (console, RCON or whatever).
+In the first case I'm going to send the quote and allow the use to copy it on click, in the second case, well, just send the quote. So I need to add two more messages. Note that I'm using custom format for hover and click events from [2.0 update][2.0UpdateUrl].
+```java
+    // ...
+    QUOTE_TO_PLAYER("(&e&o{content} &6© {author}) [hover{&eCopy the quote}] [click.copy{{content}}]" +
+            " &7(Click to copy!)"),
+    QUOTE_TO_CONSOLE("&e&o{content} &6© {author}"),
+    // ...
+```
+
+And implement additional method in the `RandomQuoteCommandExecutor` that will choose the right `Message` for us.
+
+```java
+    private Message getAppropriateMessage(final CommandSender sender) {
+        if (sender instanceof Player)
+            return Message.QUOTE_TO_PLAYER;
+        return Message.QUOTE_TO_CONSOLE;
+    }
+```
+
+So now the only thing that's left is the logic implementation.
+
+```java
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        Quote randomQuote = quoteFetcher.fetchRandom();
+        locale.localize(getAppropriateMessage(sender))
+                .set("contents", randomQuote.getContent())
+                .set("author", randomQuote.getAuthor())
+                .send(sender);
+        return true;
+    }
+```
+
+Isn't that easy? :)
+
+
+[ExampleGitHubUrl]: https://github.com/NyanGuyMF/locale-module-example
+[QuotableIoUrl]: https://github.com/lukePeavey/quotable
+[LombokUrl]: https://projectlombok.org/setup/maven
+
+[DependencySetupUrl]: https://github.com/NyanGuyMF/locale-module/wiki
+[2.0UpdateUrl]: https://github.com/NyanGuyMF/locale-module/releases/tag/2.0
