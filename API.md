@@ -1,4 +1,7 @@
 # Introduction
+
+If you want to skip it and jump right into [Writing a Plugin with locale module][ExamplePluginUrl] — do so!
+
 The three objects that you're going to interact with will be [Message][MessageUrl], [LocalizedMessage][LocalizedMessageUrl] and [Locale][LocaleUrl].
 
 The `Message` interface is basically a description of your config entries: it provides an access to the `path` inside your config that points to the `String` message and holds a `defaultMessage` or fallback message some may say that will be used in case your configuration is missing message
@@ -129,6 +132,8 @@ plugin.reloadConfig();
 locale.changeLanguage(plugin.getConfig().getString("language", "en"));
 ```
 
+## Next page » [Writing a Plugin with locale module][ExamplePluginUrl]
+
 [MessageUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/Message.java#L18
 [LocalizedMessageUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/LocalizedMessage.java#L23
 [LocaleUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/Locale.java#L18
@@ -146,6 +151,7 @@ locale.changeLanguage(plugin.getConfig().getString("language", "en"));
 [SaveUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/config/LocaleFileConfiguration.java#L48
 [ReloadUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/config/LocaleFileConfiguration.java#L44
 [ChangeLanguageUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/config/TranslatedLocaleFileConfiguration.java#L35
+[ExamplePluginUrl]: https://github.com/NyanGuyMF/locale-module/wiki/Writing-a-Plugin-with-locale-module
 
 [LocaleConfigurationSectionUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/config/LocaleConfigurationSection.java#L22
 [LocaleFileConfigurationUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/config/LocaleFileConfiguration.java#L32
