@@ -45,15 +45,15 @@ public enum Message implements voidpointer.spigot.framework.localemodule.Message
 Let's just notify server that the plugin has been successfully enabled and disabled.
 
 ```java
-    @Override public void onEnable() {
-        locale.localize(Message.PLUGIN_ENABLED).set("plugin", getName())
-                .send(Bukkit.getConsoleSender());
-    }
+@Override public void onEnable() {
+    locale.localize(Message.PLUGIN_ENABLED).set("plugin", getName())
+            .send(Bukkit.getConsoleSender());
+}
 
-    @Override public void onDisable() {
-        locale.localize(Message.PLUGIN_DISABLED).set("plugin", getName())
-                .send(Bukkit.getConsoleSender());
-    }
+@Override public void onDisable() {
+    locale.localize(Message.PLUGIN_DISABLED).set("plugin", getName())
+            .send(Bukkit.getConsoleSender());
+}
 ```
 
 ### Command implementation
