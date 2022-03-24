@@ -132,7 +132,7 @@ So now the only thing that's left is the logic implementation.
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         Quote randomQuote = quoteFetcher.fetchRandom();
         locale.localize(getAppropriateMessage(sender))
-                .set("contents", randomQuote.getContent())
+                .set("content", randomQuote.getContent())
                 .set("author", randomQuote.getAuthor())
                 .send(sender);
         return true;
