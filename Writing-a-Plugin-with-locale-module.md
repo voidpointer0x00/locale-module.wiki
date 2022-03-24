@@ -72,7 +72,7 @@ public interface Quote {
 }
 ```
 
-Create the command executor and add a Locale and QuoteFetcher in there.
+Create the command executor and add a Locale and QuoteFetcher in there with a method that will register the command for us.
 
 ```java
 @RequiredArgsConstructor
@@ -85,7 +85,22 @@ public final class RandomQuoteCommandExecutor implements CommandExecutor {
         // TODO ...
         return true;
     }
+
+    public void register(final JavaPlugin plugin) {
+        plugin.getCommand("random-quote").setExecutor(this);
+    }
 }
+```
+
+Now when we created the command executor, it's time to actually register it :)
+
+```java
+    @Override public void onEnable() {
+        // OnlineQuoteFetcher is an implementation that I wrote for the QuoteFetcher interface
+        new RandomQuoteCommandExecutor(locale, new OnlineQuoteFetcher(getLogger()))
+                .register(this);
+        // ...
+    }
 ```
 
 And when it comes to the implementation I realise that there will be two cases:
