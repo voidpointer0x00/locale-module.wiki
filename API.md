@@ -131,7 +131,7 @@ locale.changeLanguage(plugin.getConfig().getString("language", "en"));
 
 ## Summarise
 
-Now, to sum up you can go to a [Getting Started | Writing a Plugin][] page.
+Now, to sum up you can go to a [Getting Started | Writing a Plugin][NewPluginPageUrl] page.
 
 [MessageUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/Message.java#L18
 [LocalizedMessageUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/LocalizedMessage.java#L23
@@ -155,4 +155,4 @@ Now, to sum up you can go to a [Getting Started | Writing a Plugin][] page.
 [LocaleFileConfigurationUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/config/LocaleFileConfiguration.java#L32
 [TranslatedLocaleFileConfigurationUrl]: https://github.com/NyanGuyMF/locale-module/blob/25cece27b18fc73b457e2da04ec779ace887d285/src/main/java/voidpointer/spigot/framework/localemodule/config/TranslatedLocaleFileConfiguration.java#L26
 
-[NewPluginPageUrl]: ]
+[NewPluginPageUrl]: https://github.com/NyanGuyMF/locale-module/wiki/Writing-a-Plugin
