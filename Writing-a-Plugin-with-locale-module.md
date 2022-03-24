@@ -1,5 +1,5 @@
 # Preface
-The code can be found [here][ExampleGitHubUrl].
+The source code can be found [here][SourceCodeUrl].
 
 In this guide I'll write a plugin that sends a random quote from [quotable.io][QuotableIoUrl] using locale-module for sending messages. Besides the local-module, I'm also going to use [Lombok].
 
@@ -142,7 +142,7 @@ So now the only thing that's left is the logic implementation.
 Isn't that easy? :)
 
 
-[ExampleGitHubUrl]: https://github.com/NyanGuyMF/locale-module-example
+[SourceCodeUrl]: https://github.com/NyanGuyMF/RandomQuotePlugin
 [QuotableIoUrl]: https://github.com/lukePeavey/quotable
 [LombokUrl]: https://projectlombok.org/setup/maven
 
