@@ -62,7 +62,7 @@ For the command I will use two of these interfaces, so I can actually fetch a ra
 
 ```java
 public interface QuoteFetcher {
-    Quote fetchRandom();
+    CompletableFuture<Quote> fetchRandom();
 }
 
 public interface Quote {
@@ -71,6 +71,8 @@ public interface Quote {
     String getContent();
 }
 ```
+
+Note that I'm using [CompletableFuture][CompletableFutureUrl] here. It helps reducing the lag of server while the method is executing as it is using blocking API. It's a good practice to call remote API in a separate threads (i.e. databases or Mojang API), so that you don't load the main thread.
 
 Create the command executor and add a Locale and QuoteFetcher in there with a method that will register the command for us.
 
@@ -95,12 +97,12 @@ public final class RandomQuoteCommandExecutor implements CommandExecutor {
 Now when we created the command executor, it's time to actually register it :)
 
 ```java
-    @Override public void onEnable() {
-        // OnlineQuoteFetcher is an implementation that I wrote for the QuoteFetcher interface
-        new RandomQuoteCommandExecutor(locale, new OnlineQuoteFetcher(getLogger()))
-                .register(this);
-        // ...
-    }
+@Override public void onEnable() {
+    // OnlineQuoteFetcher is an implementation that I wrote for the QuoteFetcher interface
+    new RandomQuoteCommandExecutor(locale, new OnlineQuoteFetcher(getLogger()))
+            .register(this);
+    // ...
+}
 ```
 
 And when it comes to the implementation I realise that there will be two cases:
@@ -108,39 +110,42 @@ And when it comes to the implementation I realise that there will be two cases:
 2. It was something else that have issued the command (console, RCON or whatever).
 In the first case I'm going to send the quote and allow the use to copy it on click, in the second case, well, just send the quote. So I need to add two more messages. Note that I'm using custom format for hover and click events from [2.0 update][2.0UpdateUrl].
 ```java
-    // ...
-    QUOTE_TO_PLAYER("\\(&e&o{content} &6© {author}) [hover{&eCopy the quote}] [click.copy{{content}}]" +
-            " &7(Click to copy!)"),
-    QUOTE_TO_CONSOLE("&e&o{content} &6© {author}"),
-    // ...
+// ...
+QUOTE_TO_PLAYER("\\(&e&o{content} &6© {author}) [hover{&eCopy the quote}] [click.copy{{content}}]" +
+        " &7(Click to copy!)"),
+QUOTE_TO_CONSOLE("&e&o{content} &6© {author}"),
+// ...
 ```
 
 And implement additional method in the `RandomQuoteCommandExecutor` that will choose the right `Message` for us.
 
 ```java
-    private Message getAppropriateMessage(final CommandSender sender) {
-        if (sender instanceof Player)
-            return Message.QUOTE_TO_PLAYER;
-        return Message.QUOTE_TO_CONSOLE;
-    }
+private Message getAppropriateMessage(final CommandSender sender) {
+    if (sender instanceof Player)
+        return Message.QUOTE_TO_PLAYER;
+    return Message.QUOTE_TO_CONSOLE;
+}
 ```
 
 So now the only thing that's left is the logic implementation.
 
 ```java
-    @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        Quote randomQuote = quoteFetcher.fetchRandom();
+@Override
+public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+    quoteFetcher.fetchRandom().thenAcceptAsync(randomQuote -> {
+        if (randomQuote == null) {
+            locale.localize(Message.COULD_NOT_FETCH_QUOTE).send(sender);
+            return;
+        }
         locale.localize(getAppropriateMessage(sender))
                 .set("content", randomQuote.getContent())
                 .set("author", randomQuote.getAuthor())
                 .send(sender);
-        return true;
-    }
+    });
+}
 ```
 
-Isn't that easy? :)
-
+The use of [CompletableFuture][CompletableFutureUrl] may be confusing, but in fact the code is very simple.
 
 [SourceCodeUrl]: https://github.com/NyanGuyMF/RandomQuotePlugin
 [QuotableIoUrl]: https://github.com/lukePeavey/quotable
@@ -148,3 +153,4 @@ Isn't that easy? :)
 
 [DependencySetupUrl]: https://github.com/NyanGuyMF/locale-module/wiki
 [2.0UpdateUrl]: https://github.com/NyanGuyMF/locale-module/releases/tag/2.0
+[CompletableFutureUrl]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html
