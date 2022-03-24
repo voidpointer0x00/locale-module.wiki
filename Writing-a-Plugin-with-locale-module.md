@@ -109,7 +109,7 @@ And when it comes to the implementation I realise that there will be two cases:
 In the first case I'm going to send the quote and allow the use to copy it on click, in the second case, well, just send the quote. So I need to add two more messages. Note that I'm using custom format for hover and click events from [2.0 update][2.0UpdateUrl].
 ```java
     // ...
-    QUOTE_TO_PLAYER("(&e&o{content} &6© {author}) [hover{&eCopy the quote}] [click.copy{{content}}]" +
+    QUOTE_TO_PLAYER("\\(&e&o{content} &6© {author}) [hover{&eCopy the quote}] [click.copy{{content}}]" +
             " &7(Click to copy!)"),
     QUOTE_TO_CONSOLE("&e&o{content} &6© {author}"),
     // ...
