@@ -1,6 +1,6 @@
 # Introduction
 
-If you want to skip it and jump right into [Writing a Plugin with locale module][ExamplePluginUrl] — do so!
+**If you want to skip it and jump right into [Writing a Plugin with locale module][ExamplePluginUrl] — do so!**
 
 The three objects that you're going to interact with will be [Message][MessageUrl], [LocalizedMessage][LocalizedMessageUrl] and [Locale][LocaleUrl].
 
