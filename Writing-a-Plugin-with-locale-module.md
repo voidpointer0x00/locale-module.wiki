@@ -28,7 +28,8 @@ Then I will create a class with all the messages I need. <em>(Though, I won't ad
 @RequiredArgsConstructor
 public enum Message implements voidpointer.spigot.framework.localemodule.Message {
     PLUGIN_ENABLED("&ePlugin &b{plugin}&e successfully enabled!"),
-    PLUGIN_DISABLED("&ePlugin &b{plugin}&e has been disabled."),   
+    PLUGIN_DISABLED("&ePlugin &b{plugin}&e has been disabled."),
+    COULD_NOT_FETCH_QUOTE("&eI'm sorry, we couldn't find a quote for you :'("),   
     ;
 
     // This is also a Lombok annotation. Obviously you can write the getter yourself.
