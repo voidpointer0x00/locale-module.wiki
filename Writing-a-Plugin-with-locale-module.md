@@ -1,7 +1,7 @@
 # Preface
 The source code can be found [here][SourceCodeUrl].
 
-In this guide I'll write a plugin that sends a random quote from [quotable.io][QuotableIoUrl] using locale-module for sending messages. Besides the local-module, I'm also going to use [Lombok].
+In this guide I'll write a plugin that sends a random quote from [quotable.io][QuotableIoUrl] using locale-module for sending messages. Besides the local-module, I'm also going to use [Lombok][LombokUrl].
 
 # Getting Started
 
