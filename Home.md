@@ -62,4 +62,4 @@ If you get lost a bit with the Shade plugin, you can go and take a look at other
 [ShadePluginUrl]: https://maven.apache.org/plugins/maven-shade-plugin/
 [ProtocolPomUrl]: https://github.com/dmulloy2/ProtocolLib/blob/d361526371262fe28155948d0ec7eae70a852470/pom.xml#L40
 [WhitelistPomUrl]: https://github.com/NyanGuyMF/VoidWhitelist/blob/697bc2bc8b430ae1354826f02ebc5c8d6d99672b/pom.xml#L61
-[APIWikiUrl]: https://github.com/NyanGuyMF/locale-module/wiki/Getting-Started-%7C-API
+[APIWikiUrl]: https://github.com/NyanGuyMF/locale-module/wiki/API
