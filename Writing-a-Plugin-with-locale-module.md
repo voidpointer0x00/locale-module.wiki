@@ -146,7 +146,7 @@ public boolean onCommand(CommandSender sender, Command command, String label, St
 }
 ```
 
-The use of [CompletableFuture][CompletableFutureUrl] may be confusing, but in fact the code is very simple.
+The use of [CompletableFuture][CompletableFutureUrl] may look a bit confusing at the first glance if you've never seen it before, but in fact the code is very simple.
 
 [SourceCodeUrl]: https://github.com/NyanGuyMF/RandomQuotePlugin
 [QuotableIoUrl]: https://github.com/lukePeavey/quotable
