@@ -118,7 +118,7 @@ QUOTE_TO_CONSOLE("&e&o{content} &6© {author}"),
 // ...
 ```
 
-And implement additional method in the `RandomQuoteCommandExecutor` that will choose the right `Message` for us.
+And implement additional method in the `RandomQuoteCommandExecutor` that will choose the right `Message` instance for us depending on whether it was a player or not executing the command.
 
 ```java
 private Message getAppropriateMessage(final CommandSender sender) {
