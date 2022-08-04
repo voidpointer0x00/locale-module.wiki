@@ -59,7 +59,7 @@ Let's just notify server that the plugin has been successfully enabled and disab
 
 ### Command implementation
 
-For the command I will use two of these interfaces, so I can actually fetch a random quote and use it. Don't mind the implementation, it is not the topic :)
+For the command I will use these two interfaces, so I can actually fetch a random quote and use it. Don't mind the implementation, it is off the topic :)
 
 ```java
 public interface QuoteFetcher {
