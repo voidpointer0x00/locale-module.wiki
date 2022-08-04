@@ -73,7 +73,7 @@ public interface Quote {
 }
 ```
 
-Note that I'm using [CompletableFuture][CompletableFutureUrl] here. It helps reducing the lag of server while the method is executing as it is using blocking API. It's a good practice to call remote API in a separate threads (i.e. databases or Mojang API), so that you don't load the main thread.
+Note that I'm using [CompletableFuture][CompletableFutureUrl] here. It helps reducing the server lag if you're using some sort of blocking API. In MC world it's generally a good practice to make blocking API calls in separate threads (i.e. databases or Mojang API), so that you don't load the main thread.
 
 Create the command executor and add a Locale and QuoteFetcher in there with a method that will register the command for us.
 
