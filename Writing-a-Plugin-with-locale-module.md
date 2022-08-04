@@ -95,7 +95,7 @@ public final class RandomQuoteCommandExecutor implements CommandExecutor {
 }
 ```
 
-Now when we created the command executor, it's time to actually register it :)
+Now that we've created the command executor, it's time to actually register it :)
 
 ```java
 @Override public void onEnable() {
